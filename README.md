@@ -44,16 +44,17 @@ The root stack starts Redpanda, its console, the synthetic simulator and the con
 To create datasets manually, use the correct project and location (US is the example configuration):
 
 ```bash
-gcloud bigquery datasets create --location=US bronze
-gcloud bigquery datasets create --location=US silver
-gcloud bigquery datasets create --location=US gold
+bq mk --dataset --location=US YOUR_PROJECT:bronze
+bq mk --dataset --location=US YOUR_PROJECT:silver
+bq mk --dataset --location=US YOUR_PROJECT:gold
 ```
 
 For dbt, copy the provided profile template to your dbt profiles directory, set its required environment variables, and run from the project:
 
 ```bash
 mkdir -p ~/.dbt
-cp dbt_project/profiles.yml.example ~/.dbt/profiles.yml
+# Copy the template only if you don't already have a profile.
+test -e ~/.dbt/profiles.yml || cp dbt_project/profiles.yml.example ~/.dbt/profiles.yml
 export GCP_PROJECT_ID=your-sandbox-project
 # Install the BigQuery dbt adapter in an isolated environment first.
 make dbt-debug
